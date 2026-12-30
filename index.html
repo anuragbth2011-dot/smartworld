@@ -73,15 +73,16 @@ footer{text-align:center;color:#7785a5;padding:25px;font-size:12px}
 
  <h2 class="section-title">⚡ Quick Tools</h2>
  <div class="tools">
-  <div class="tool">🧮 Calculator</div>
+  <div class="tool" onclick="openCalculator()">🧮 Calculator</div>
   <div class="tool">📝 Notes</div>
   <div class="tool">🔳 QR Generator</div>
   <div class="tool">📏 Unit Converter</div>
   <div class="tool">📋 To-do List</div>
   <div class="tool">📄 PDF Tools</div>
  </div>
- <section id="calculator" style="background:#171b38;padding:18px;border-radius:18px;margin:20px 0;color:white;">
+ <section id="calculator" style="display:none;position:fixed;inset:0;z-index:2000;overflow:auto;background:#171b38;padding:18px;border-radius:18px;margin:20px 0;color:white;">
   <h2 style="color:#a78bfa;">🧮 Smart Calculator</h2>
+   <button onclick="closeCalculator()" style="padding:12px 20px;border:0;border-radius:10px;background:#8b5cf6;color:white;margin-bottom:15px;">← Back to Home</button>
   <input id="calcDisplay" type="text" value="0" readonly
     style="width:100%;padding:18px;box-sizing:border-box;font-size:28px;text-align:right;border:0;border-radius:12px;background:#090d20;color:white;margin-bottom:12px;">
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;">
@@ -166,6 +167,13 @@ function calculateResult() {
     calcExpression = "Error";
   }
   updateCalc();
+}
+ function openCalculator() {
+  document.getElementById("calculator").style.display = "block";
+}
+
+function closeCalculator() {
+  document.getElementById("calculator").style.display = "none";
 }
 </script>
 </body>
