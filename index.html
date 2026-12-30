@@ -107,6 +107,22 @@ footer{text-align:center;color:#7785a5;padding:25px;font-size:12px}
     <button onclick="calculateResult()">=</button>
   </div>
  </section>
+ <section id="notes" style="display:none;position:fixed;inset:0;z-index:2001;overflow:auto;background:#10172e;padding:20px;color:white;">
+  <h2 style="color:#a78bfa;">📝 Smart Notes</h2>
+
+  <button onclick="closeNotes()" style="padding:12px 20px;background:#8b5cf6;color:white;border:0;border-radius:10px;">← Back to Home</button>
+
+  <input id="noteTitle" placeholder="नोट का शीर्षक लिखें..."
+    style="width:100%;padding:14px;margin-top:20px;box-sizing:border-box;border-radius:10px;border:0;font-size:16px;">
+
+  <textarea id="noteText" placeholder="यहाँ अपना नोट लिखें..."
+    style="width:100%;height:180px;padding:14px;margin-top:12px;box-sizing:border-box;border-radius:10px;font-size:16px;"></textarea>
+
+  <button onclick="saveNote()" style="width:100%;padding:14px;margin-top:12px;background:#8b5cf6;color:white;border:0;border-radius:10px;">💾 Save Note</button>
+
+  <h3 style="margin-top:25px;">मेरे सेव किए नोट्स</h3>
+  <div id="notesList"></div>
+ </section>
 </main>
 <nav class="bottom">
  <a href="#home"><b>⌂</b>Home</a>
@@ -174,6 +190,78 @@ function calculateResult() {
 
 function closeCalculator() {
   document.getElementById("calculator").style.display = "none";
+}
+ let notes = JSON.parse(localStorage.getItem("smartworld_notes") || "[]");
+let editingNote = -1;
+
+function openNotes() {
+  document.getElementById("notes").style.display = "block";
+  showNotes();
+}
+
+function closeNotes() {
+  document.getElementById("notes").style.display = "none";
+}
+
+function saveNote() {
+  let title = document.getElementById("noteTitle").value.trim();
+  let content = document.getElementById("noteText").value.trim();
+
+  if (!title && !content) {
+    alert("पहले कुछ लिखें!");
+    return;
+  }
+
+  let note = {title: title || "बिना शीर्षक", content: content};
+
+  if (editingNote === -1) {
+    notes.unshift(note);
+  } else {
+    notes[editingNote] = note;
+  }
+
+  localStorage.setItem("smartworld_notes", JSON.stringify(notes));
+
+  document.getElementById("noteTitle").value = "";
+  document.getElementById("noteText").value = "";
+  editingNote = -1;
+  showNotes();
+}
+
+function showNotes() {
+  let list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  notes.forEach((note, index) => {
+    let item = document.createElement("div");
+    item.style.cssText = "background:#202747;padding:15px;margin:12px 0;border-radius:12px;";
+
+    let heading = document.createElement("h3");
+    heading.textContent = note.title;
+
+    let content = document.createElement("p");
+    content.textContent = note.content;
+
+    let edit = document.createElement("button");
+    edit.textContent = "✏️ Edit";
+    edit.onclick = () => {
+      editingNote = index;
+      document.getElementById("noteTitle").value = note.title;
+      document.getElementById("noteText").value = note.content;
+    };
+
+    let del = document.createElement("button");
+    del.textContent = "🗑️ Delete";
+    del.style.marginLeft = "10px";
+    del.onclick = () => {
+      notes.splice(index, 1);
+      localStorage.setItem("smartworld_notes", JSON.stringify(notes));
+      showNotes();
+    };
+
+    item.append(heading, content, edit, del);
+    list.appendChild(item);
+  });
 }
 </script>
 </body>
