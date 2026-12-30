@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1d">
+<title>SmartWorld - All in One Super App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d1d;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 18px;background:linear-gradient(120deg,#171b43,#25134b)}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span{color:#55d9ff}
+.tag{color:#c3c8e8;font-size:13px;margin-top:6px}
+.profile{float:right;background:#ffffff18;padding:10px;border-radius:50%}
+main{padding:18px;max-width:850px;margin:auto}
+.search{display:flex;background:#171e35;border:1px solid #343c61;border-radius:13px;padding:14px;margin:18px 0}
+.search input{background:none;border:0;outline:0;color:white;width:100%;font-size:15px}
+.hero{background:linear-gradient(120deg,#243b83,#632b91);padding:22px;border-radius:20px;margin-bottom:22px}
+.hero h2{margin:0 0 8px;font-size:23px}
+.hero p{color:#e1e6ff;font-size:14px;line-height:1.5}
+.hero button{background:#fff;color:#24245a;border:0;border-radius:10px;padding:11px 17px;font-weight:bold}
+.section-title{font-size:19px;margin:25px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#141c32;border:1px solid #273451;border-radius:16px;padding:16px;min-height:130px;cursor:pointer;transition:.2s}
+.card:active{transform:scale(.97)}
+.card .emoji{font-size:29px}
+.card h3{font-size:15px;margin:12px 0 5px}
+.card p{font-size:12px;color:#aab5d1;margin:0;line-height:1.4}
+.card:hover{border-color:#6c7cff}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tool{background:#141c32;border:1px solid #273451;padding:15px;border-radius:12px;font-size:14px}
+.bottom{position:sticky;bottom:0;background:#10172a;border-top:1px solid #273451;display:flex;justify-content:space-around;padding:13px 4px;color:#cbd5f5}
+.bottom a{color:inherit;text-decoration:none;font-size:12px;text-align:center}
+.bottom b{display:block;font-size:19px;margin-bottom:4px}
+footer{text-align:center;color:#7785a5;padding:25px;font-size:12px}
+#empty{display:none;color:#aab5d1;padding:20px;text-align:center}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.tools{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="profile">👤</div>
+ <div class="logo">Smart<span>World</span></div>
+ <div class="tag">एक ऐप • सैकड़ों काम</div>
+</header>
+
+<main id="home">
+ <div class="search">
+  🔍 &nbsp;<input id="search" placeholder="कोई भी टूल खोजें..." oninput="searchCards()">
+ </div>
+
+ <section class="hero">
+  <h2>Welcome to SmartWorld ✨</h2>
+  <p>आपकी पढ़ाई, काम, क्रिएटिविटी और रोजमर्रा के जरूरी टूल्स — सब एक ही जगह।</p>
+  <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">Explore Now →</button>
+ </section>
+
+ <h2 class="section-title" id="departments">🌎 Explore Departments</h2>
+ <div class="grid" id="cards">
+  <div class="card" data-name="AI Zone AI चैट आवाज सवाल जवाब"><div class="emoji">🤖</div><h3>AI Zone</h3><p>AI चैट, आवाज़ और स्मार्ट सहायता</p></div>
+  <div class="card" data-name="Study Zone पढ़ाई नोट्स क्विज मॉडल पेपर"><div class="emoji">📚</div><h3>Study Zone</h3><p>नोट्स, टेस्ट और परीक्षा की तैयारी</p></div>
+  <div class="card" data-name="Photo Studio फोटो एडिटर"><div class="emoji">📸</div><h3>Photo Studio</h3><p>फोटो एडिटिंग और डिजाइन टूल्स</p></div>
+  <div class="card" data-name="Video Studio वीडियो एडिटर"><div class="emoji">🎬</div><h3>Video Studio</h3><p>वीडियो एडिट और क्रिएशन टूल्स</p></div>
+  <div class="card" data-name="Document Studio PDF स्कैनर OCR"><div class="emoji">📄</div><h3>Document Studio</h3><p>स्कैनर, PDF और डॉक्यूमेंट टूल्स</p></div>
+  <div class="card" data-name="Business Zone दुकान बिल हिसाब"><div class="emoji">💼</div><h3>Business Zone</h3><p>बिल, स्टॉक और बिजनेस मैनेजमेंट</p></div>
+  <div class="card" data-name="Utility Zone कैलकुलेटर कन्वर्टर QR"><div class="emoji">🛠️</div><h3>Utility Zone</h3><p>कैलकुलेटर, QR और कन्वर्टर</p></div>
+  <div class="card" data-name="Personal Zone रिमाइंडर नोट्स कैलेंडर"><div class="emoji">📅</div><h3>Personal Zone</h3><p>टास्क, नोट्स और रिमाइंडर</p></div>
+  <div class="card" data-name="File Zone फाइल स्टोरेज डाउनलोड"><div class="emoji">📁</div><h3>File Zone</h3><p>फाइलें और डाउनलोड व्यवस्थित करें</p></div>
+  <div class="card" data-name="My World प्रोफाइल सेटिंग"><div class="emoji">🌐</div><h3>My World</h3><p>प्रोफाइल, सेटिंग और पसंदीदा टूल्स</p></div>
+ </div>
+ <div id="empty">कोई विभाग नहीं मिला। दूसरा नाम खोजें।</div>
+
+ <h2 class="section-title">⚡ Quick Tools</h2>
+ <div class="tools">
+  <div class="tool">🧮 Calculator</div>
+  <div class="tool">📝 Notes</div>
+  <div class="tool">🔳 QR Generator</div>
+  <div class="tool">📏 Unit Converter</div>
+  <div class="tool">📋 To-do List</div>
+  <div class="tool">📄 PDF Tools</div>
+ </div>
+</main>
+
+<nav class="bottom">
+ <a href="#home"><b>⌂</b>Home</a>
+ <a href="#departments"><b>▦</b>Explore</a>
+ <a href="#home" onclick="document.getElementById('search').focus()"><b>⌕</b>Search</a>
+ <a href="#home"><b>◉</b>Profile</a>
+</nav>
+
+<footer>SmartWorld © 2026 · Made for Everyone</footer>
+
+<script>
+function searchCards(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const cards=document.querySelectorAll('.card');
+ let visible=0;
+ cards.forEach(card=>{
+  const match=card.dataset.name.toLowerCase().includes(q);
+  card.style.display=match?'block':'none';
+  if(match)visible++;
+ });
+ document.getElementById('empty').style.display=visible?'none':'block';
+}
+</script>
+</body>
+</html>
